@@ -5,4 +5,5 @@
 namespace Gfx {
   void create();
   void render();
+  void destroy();
 } // namespace Gfx

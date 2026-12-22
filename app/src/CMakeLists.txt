@@ -4,10 +4,16 @@ add_library("main" SHARED
   "platform/display.cc"
   "platform/event_handler.cc"
   "gfx/gfx.cc"
+  "gfx/triangle.cc"
+  "gfx/shader_program.cc"
+  "utils/debug.cc"
 
   "platform/display.hh"
   "platform/event_handler.hh"
   "gfx/gfx.hh"
+  "gfx/triangle.hh"
+  "gfx/shader_program.hh"
+  "utils/debug.hh"
 
   # Third-party
 )
