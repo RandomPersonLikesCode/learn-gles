@@ -7,12 +7,6 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
-/*
- * TODO: if needed, split it into more proper one:
- *  Platform: Display, Logging, and EventHandler
- *  Other namespace: Renderer, OpenGL stuff, Physics, ECS
- */
-
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   if (!Platform::Display::create("Game Template", 800, 600)) {
     SDL_Log("Failed to create display");
