@@ -7,6 +7,7 @@ add_library("main" SHARED
   "gfx/triangle.cc"
   "gfx/shader_program.cc"
   "utils/debug.cc"
+  "overlay/overlay.cc"
 
   "platform/display.hh"
   "platform/event_handler.hh"
@@ -14,8 +15,25 @@ add_library("main" SHARED
   "gfx/triangle.hh"
   "gfx/shader_program.hh"
   "utils/debug.hh"
+  "overlay/overlay.hh"
 
   # Third-party
+  "../../vendor/imgui.cpp"
+  "../../vendor/imgui_demo.cpp"
+  "../../vendor/imgui_draw.cpp"
+  "../../vendor/imgui_impl_sdl3.cpp"
+  "../../vendor/imgui_impl_opengl3.cpp"
+  "../../vendor/imgui_tables.cpp"
+  "../../vendor/imgui_widgets.cpp"
+
+  "../../vendor/imconfig.h"
+  "../../vendor/imgui.h"
+  "../../vendor/imgui_impl_sdl3.h"
+  "../../vendor/imgui_impl_opengl3.h"
+  "../../vendor/imgui_internal.h"
+  "../../vendor/imstb_rectpack.h"
+  "../../vendor/imstb_textedit.h"
+  "../../vendor/imstb_truetype.h"
 )
 
 set_target_properties("main" PROPERTIES
@@ -37,7 +55,7 @@ target_compile_definitions("main" PRIVATE
 )
 
 target_include_directories("main" PRIVATE
-  "${CMAKE_SOURCE_DIR}/third_party/include"
+  "${CMAKE_SOURCE_DIR}/vendor"
 )
 
 target_link_libraries("main" PRIVATE

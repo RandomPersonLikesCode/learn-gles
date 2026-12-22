@@ -2,6 +2,8 @@
 
 #include "./event_handler.hh"
 
+#include "imgui_impl_sdl3.h"
+
 #include <SDL3/SDL.h>
 
 namespace {
@@ -12,6 +14,8 @@ namespace {
 namespace Platform::EventHandler {
   void handle_events() {
     while (SDL_PollEvent(&events_g)) {
+      ImGui_ImplSDL3_ProcessEvent(&events_g);
+
       switch (events_g.type) {
         case SDL_EVENT_QUIT:
           is_app_running = false;

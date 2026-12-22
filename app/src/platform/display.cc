@@ -79,4 +79,12 @@ namespace Platform::Display {
       .height = height,
     };
   }
+
+  float get_scaling() {
+    return SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
+  }
+
+  SDL_Window *get_window() { return window_g; }
+
+  SDL_GLContext get_context() { return context_g; }
 } // namespace Platform::Display
