@@ -1,0 +1,10 @@
+build/
+.cache/
+CMakeFiles/
+docs/
+
+*.p12
+
+compile_commands.json
+CMakeCache.txt
+.nvim.lua
