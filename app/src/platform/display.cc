@@ -2,6 +2,8 @@
 
 #include "./display.hh"
 
+#include "../utils/debug.hh"
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_assert.h>
 
@@ -26,9 +28,13 @@ namespace Platform::Display {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 2);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+
+#ifndef NDEBUG
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_DEBUG_FLAG);
+#endif
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
+      DEBUG_LOG_ERROR("Failed to create video: %s", SDL_GetError());
       return false;
     }
 
@@ -36,12 +42,14 @@ namespace Platform::Display {
                                 SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
 
     if (window_g == nullptr) {
+      DEBUG_LOG_ERROR("Failed to create window: %s", SDL_GetError());
       return false;
     }
 
     context_g = SDL_GL_CreateContext(window_g);
 
     if (context_g == nullptr) {
+      DEBUG_LOG_ERROR("Failed to create context: %s", SDL_GetError());
       return false;
     }
 

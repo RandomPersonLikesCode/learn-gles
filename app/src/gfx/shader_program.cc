@@ -39,10 +39,19 @@ namespace {
 } // namespace
 
 namespace Gfx {
-  bool ShaderProgram::create(const char *vertex_path,
+  void ShaderProgram::create(const char *vertex_path,
                              const char *fragment_path) {
     auto vertex_shader = load_shader_file(vertex_path, GL_VERTEX_SHADER);
+
+    if (!vertex_shader) {
+      return;
+    }
+
     auto fragment_shader = load_shader_file(fragment_path, GL_FRAGMENT_SHADER);
+
+    if (!fragment_shader) {
+      return;
+    }
 
     this->program = glCreateProgram();
     glAttachShader(program, *vertex_shader);
@@ -56,16 +65,13 @@ namespace Gfx {
       GLchar log_msg[512] = "";
       glGetProgramInfoLog(program, sizeof(log_msg), nullptr, log_msg);
 
-      SDL_Log("Shader program linking error: %s", log_msg);
+      DEBUG_LOG_ERROR("Shader program linking error: %s", log_msg);
       glDeleteShader(*vertex_shader);
       glDeleteShader(*fragment_shader);
-      return false;
     }
 
     glDeleteShader(*vertex_shader);
     glDeleteShader(*fragment_shader);
-
-    return true;
   }
 
   void ShaderProgram::destroy() { glDeleteProgram(this->program); }

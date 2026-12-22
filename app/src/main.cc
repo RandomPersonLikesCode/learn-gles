@@ -10,13 +10,13 @@
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   if (!Platform::Display::create("Game Template", 800, 600)) {
-    SDL_Log("Failed to create display");
-
     Platform::Display::destroy();
     return 1;
   }
 
+#ifndef NDEBUG
   Debug::gfx_enable_debug();
+#endif
 
   Gfx::create();
 

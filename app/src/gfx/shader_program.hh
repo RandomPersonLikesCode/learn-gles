@@ -7,7 +7,7 @@
 namespace Gfx {
   class ShaderProgram {
   public:
-    bool create(const char *vertex_path, const char *fragment_path);
+    void create(const char *vertex_path, const char *fragment_path);
     void destroy();
 
     void use_program() const;
