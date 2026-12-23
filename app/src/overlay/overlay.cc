@@ -12,7 +12,6 @@ namespace Overlay {
   namespace Dp = Platform::Display;
 
   void create() {
-    float scaling = Dp::get_scaling() * 0.85F;
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
 
@@ -21,6 +20,7 @@ namespace Overlay {
         inter_regular_compressed_data, inter_regular_compressed_size, 18.0F);
 
     ImGuiStyle &style = ImGui::GetStyle();
+    float scaling = Dp::get_scaling() * 0.85F;
     style.ScaleAllSizes(scaling);
     style.FontScaleDpi = scaling;
     ImGui::StyleColorsDark();

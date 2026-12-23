@@ -14,10 +14,9 @@ namespace {
 
 namespace Gfx {
   void create() {
-    auto window_size = Platform::Display::get_dimension_in_px();
-
     glEnable(GL_DEPTH_TEST);
 
+    auto window_size = Platform::Display::get_dimension_in_px();
     glViewport(0, 0, window_size.width, window_size.height);
     glClearColor(0.0F, 0.0F, 0.0F, 1.0F);
 

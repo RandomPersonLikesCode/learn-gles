@@ -68,6 +68,10 @@ namespace Platform::Display {
 
   void swap_window() { SDL_GL_SwapWindow(window_g); }
 
+  float get_scaling() {
+    return SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
+  }
+
   Dimension get_dimension_in_px() {
     int width = 0;
     int height = 0;
@@ -78,10 +82,6 @@ namespace Platform::Display {
       .width = width,
       .height = height,
     };
-  }
-
-  float get_scaling() {
-    return SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
   }
 
   SDL_Window *get_window() { return window_g; }

@@ -15,9 +15,9 @@ namespace Platform::Display {
   void destroy();
 
   void swap_window();
-  Dimension get_dimension_in_px();
-  float get_scaling();
 
+  float get_scaling();
+  Dimension get_dimension_in_px();
   SDL_Window *get_window();
   SDL_GLContext get_context();
 } // namespace Platform::Display
