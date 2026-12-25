@@ -39,8 +39,6 @@ namespace Overlay {
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
-
-    ImGui::ShowDemoWindow();
   }
 
   void render() {

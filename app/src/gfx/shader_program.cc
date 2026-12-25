@@ -24,7 +24,7 @@ namespace {
     GLint status = 0;
     glGetShaderiv(shader, GL_COMPILE_STATUS, &status);
 
-    if (status == GL_FALSE) {
+    if (status != GL_TRUE) {
       GLchar log_msg[512] = "";
       glGetShaderInfoLog(shader, sizeof(log_msg), nullptr, log_msg);
 
@@ -61,7 +61,7 @@ namespace Gfx {
     GLint status = 0;
     glGetProgramiv(program, GL_LINK_STATUS, &status);
 
-    if (status != GL_FALSE) {
+    if (status != GL_TRUE) {
       GLchar log_msg[512] = "";
       glGetProgramInfoLog(program, sizeof(log_msg), nullptr, log_msg);
 
@@ -77,4 +77,10 @@ namespace Gfx {
   void ShaderProgram::destroy() { glDeleteProgram(this->program); }
 
   void ShaderProgram::use_program() const { glUseProgram(this->program); }
+
+  void ShaderProgram::send_mat4(const char *location_name,
+                                const GLfloat *value) {
+    glUniformMatrix4fv(glGetUniformLocation(this->program, location_name), 1,
+                       GL_FALSE, value);
+  }
 } // namespace Gfx

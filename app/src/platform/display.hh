@@ -18,6 +18,7 @@ namespace Platform::Display {
 
   float get_scaling();
   Dimension get_dimension_in_px();
+  float get_aspect_ratio();
   SDL_Window *get_window();
   SDL_GLContext get_context();
 } // namespace Platform::Display

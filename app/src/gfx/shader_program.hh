@@ -11,6 +11,7 @@ namespace Gfx {
     void destroy();
 
     void use_program() const;
+    void send_mat4(const char *location_name, const GLfloat *value);
 
   private:
     GLuint program;

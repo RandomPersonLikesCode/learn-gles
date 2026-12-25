@@ -4,18 +4,20 @@ add_library("main" SHARED
   "platform/display.cc"
   "platform/event_handler.cc"
   "gfx/gfx.cc"
-  "gfx/triangle.cc"
+  "gfx/cube.cc"
   "gfx/shader_program.cc"
   "utils/debug.cc"
   "overlay/overlay.cc"
+  "gfx/camera.cc"
 
   "platform/display.hh"
   "platform/event_handler.hh"
   "gfx/gfx.hh"
-  "gfx/triangle.hh"
+  "gfx/cube.hh"
   "gfx/shader_program.hh"
   "utils/debug.hh"
   "overlay/overlay.hh"
+  "gfx/camera.hh"
 
   # Third-party
   "../../vendor/imgui.cpp"
@@ -65,4 +67,5 @@ target_link_libraries("main" PRIVATE
   "${log}"
 
   SDL3::SDL3
+  glm::glm
 )

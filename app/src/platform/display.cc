@@ -84,6 +84,12 @@ namespace Platform::Display {
     };
   }
 
+  float get_aspect_ratio() {
+    auto dimension = get_dimension_in_px();
+
+    return dimension.width / dimension.height;
+  }
+
   SDL_Window *get_window() { return window_g; }
 
   SDL_GLContext get_context() { return context_g; }

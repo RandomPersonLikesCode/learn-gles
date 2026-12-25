@@ -23,6 +23,14 @@ FetchContent_Declare("sdl3"
   GIT_PROGRESS TRUE
 )
 
+FetchContent_Declare("glm"
+  GIT_REPOSITORY "https://github.com/g-truc/glm"
+  GIT_TAG "1.0.3"
+
+  GIT_SHALLOW TRUE
+  GIT_PROGRESS TRUE
+)
+
 find_library("android" "android")
 find_library("egl" "EGL")
 find_library("gles" "GLESv3")
@@ -40,5 +48,6 @@ set(SDL_SHARED FALSE CACHE BOOL "" FORCE)
 set(SDL_STATIC TRUE CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable("sdl3")
+FetchContent_MakeAvailable("glm")
 
 add_subdirectory("app/src")
